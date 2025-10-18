@@ -1,10 +1,19 @@
+/*
+ * Advanced Code Examination Suite
+ * Author: Syed Amaan Ali
+ * Lab 7 - Software Construction
+ */
+
 import java.util.Scanner;
 
 public class CodeExamination {
     private Scanner scanner = new Scanner(System.in);
     
     public void execute() {
-        System.out.println("\n === Code Examination ===");
+        System.out.println("================================================================");
+        System.out.println("           [*] ADVANCED CODE EXAMINATION SUITE                ");
+        System.out.println("                  Engineered by: Syed Amaan Ali              ");
+        System.out.println("================================================================");
         
         while (true) {
             showExaminationMenu();
@@ -26,30 +35,32 @@ public class CodeExamination {
                 case 5:
                     return;
                 default:
-                    System.out.println("Invalid choice. Try again.");
+                    System.out.println("[ERROR] Invalid choice! Please select 1-5.");
             }
             
-            System.out.println("\nPress Enter to continue...");
+            System.out.println("\n>> Press Enter to continue examination...");
             scanner.nextLine();
             scanner.nextLine();
         }
     }
     
     private void showExaminationMenu() {
-        System.out.println("\n| --- Code Examination Options ---");
-        System.out.println("| 1. Analyze Code Structure");
-        System.out.println("| 2. Trace Execution");
-        System.out.println("| 3. Observe Output");
-        System.out.println("| 4. Identify Patterns");
-        System.out.println("| 5. Back to Main Menu");
-        System.out.print("| Choose an option: ");
+        System.out.println("+--------------------------------------------------------------+");
+        System.out.println("|                [*] EXAMINATION OPTIONS                      |");
+        System.out.println("+--------------------------------------------------------------+");
+        System.out.println("|  1. [*] Analyze Code Structure                             |");
+        System.out.println("|  2. [*] Trace Execution Flow                               |");
+        System.out.println("|  3. [*] Observe Output Patterns                            |");
+        System.out.println("|  4. [*] Identify Programming Patterns                      |");
+        System.out.println("|  5. [<] Return to Main Menu                                |");
+        System.out.println("+--------------------------------------------------------------+");
+        System.out.print(">> Select examination type (1-5): ");
     }
     
     private void analyzeCodeStructure() {
         System.out.println("\n=== Analyzing Code Structure ===");
         System.out.println("Example: ArrayList vs Array implementation");
         
-      
         int[] array = {1, 2, 3, 4, 5};
         System.out.println("Array: Fixed size, direct memory access");
         System.out.println("Array elements: " + java.util.Arrays.toString(array));

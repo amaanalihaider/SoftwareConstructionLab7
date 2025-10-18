@@ -1,19 +1,28 @@
+/*
+ * Matrix Multiplication Calculator
+ * Author: Syed Amaan Ali
+ * Lab 7 - Software Construction
+ */
+
 import java.util.Scanner;
 
 public class MatrixMultiplication {
     private Scanner scanner = new Scanner(System.in);
     
     public void execute() {
-        System.out.println("\n=== Matrix Multiplication ===");
+        System.out.println("================================================================");
+        System.out.println("            [*] MATRIX MULTIPLICATION CALCULATOR              ");
+        System.out.println("                  Developed by: Syed Amaan Ali                ");
+        System.out.println("================================================================");
         
-        System.out.print("Enter rows for first matrix: ");
+        System.out.print(">> Enter rows for first matrix: ");
         int rows1 = scanner.nextInt();
-        System.out.print("Enter columns for first matrix: ");
+        System.out.print(">> Enter columns for first matrix: ");
         int cols1 = scanner.nextInt();
         
-        System.out.print("Enter rows for second matrix: ");
+        System.out.print(">> Enter rows for second matrix: ");
         int rows2 = scanner.nextInt();
-        System.out.print("Enter columns for second matrix: ");
+        System.out.print(">> Enter columns for second matrix: ");
         int cols2 = scanner.nextInt();
         
         if (!validateMatrices(cols1, rows2)) {
@@ -29,17 +38,20 @@ public class MatrixMultiplication {
     
     private boolean validateMatrices(int cols1, int rows2) {
         if (cols1 != rows2) {
-            System.out.println("Matrix multiplication not possible!");
-            System.out.println("Columns of first matrix must equal rows of second matrix.");
+            System.out.println("[ERROR] Matrix multiplication not possible!");
+            System.out.println("[WARNING] Rule: Columns of first matrix must equal rows of second matrix.");
+            System.out.println("[TIP] from Syed Amaan Ali: Check your matrix dimensions!");
             return false;
         }
+        System.out.println("[SUCCESS] Matrix dimensions are compatible for multiplication!");
         return true;
     }
     
     private int[][] inputMatrix(int rows, int cols, String matrixName) {
         int[][] matrix = new int[rows][cols];
-        System.out.println("Enter " + matrixName + " matrix:");
+        System.out.println(">> Enter " + matrixName + " matrix (" + rows + "x" + cols + "):");
         for (int i = 0; i < rows; i++) {
+            System.out.print("   Row " + (i+1) + ": ");
             for (int j = 0; j < cols; j++) {
                 matrix[i][j] = scanner.nextInt();
             }
@@ -61,12 +73,16 @@ public class MatrixMultiplication {
     }
     
     private void displayResult(int[][] result) {
-        System.out.println("Result Matrix:");
+        System.out.println("\n>> MULTIPLICATION RESULT:");
+        System.out.println("+--------------------------------------------------------------+");
         for (int i = 0; i < result.length; i++) {
+            System.out.print("| ");
             for (int j = 0; j < result[0].length; j++) {
-                System.out.print(result[i][j] + " ");
+                System.out.printf("%4d ", result[i][j]);
             }
-            System.out.println();
+            System.out.println(" |");
         }
+        System.out.println("+--------------------------------------------------------------+");
+        System.out.println("[SUCCESS] Calculation completed using Syed Amaan Ali's algorithm!");
     }
 }
